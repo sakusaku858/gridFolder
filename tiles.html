@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タイル図鑑 — GridFolder</title>
+  <link rel="stylesheet" href="tiles.css">
+</head>
+<body>
+  <header><div class="brand"><span class="mark">◈</span> GridFolder</div><span class="edition">TILE EXPLORER</span></header>
+  <main>
+    <section class="intro"><div class="eyebrow">45° GRID / TILE LIBRARY</div><h1>タイル図鑑</h1><p>平坦折り可能な割当を列挙し、回転・鏡映による同一性を確認します。</p></section>
+    <div class="stats"><div><strong id="total">–</strong><span>向きを区別した割当</span></div><div><strong id="classes">–</strong><span>回転・鏡映を同一視</span></div><div><strong>256</strong><span>全8ビット候補</span></div></div>
+    <div class="layout">
+      <section class="library"><div class="section-head"><h2>タイル一覧</h2><div class="tabs" role="group" aria-label="一覧の分類"><button id="groupTab" aria-pressed="true">13種類</button><button id="allTab" aria-pressed="false">36通り</button></div></div><p class="sub" id="description">各組の代表タイルを表示しています。</p><div id="gallery" class="gallery"></div></section>
+      <aside class="detail"><div class="eyebrow">TILE DETAIL</div><h2 id="detailTitle">タイル詳細</h2><div id="detailDiagram" class="large"></div><div class="bits" id="bits"></div><p class="sub">上から時計回りに e1 ～ e8</p><h3>同じ組の向き</h3><div id="variants" class="variants"></div><div class="legend"><span><i class="on"></i>1 折る</span><span><i class="off"></i>0 折らない</span></div></aside>
+    </div>
+    <footer>判定条件 · 偶数本の折線と交互角度の和 180° · 全方向 0 のタイルを含む</footer>
+  </main>
+  <script src="tiles.js"></script><script src="tiles-view.js"></script>
+</body>
+</html>

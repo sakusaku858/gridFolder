@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridFolder — 外周拡張版</title>
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="shape.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><span>◈</span> GridFolder</a><a href="tiles.html">タイル図鑑 ↗</a></header>
+  <main>
+    <div class="intro"><div class="eyebrow">45° GRID / EXPANDED PAPER</div><h1>展開図エディタ · 外周拡張版</h1><p>タイルの外側に幅 0.5 の紙を追加し、折線をフチまで延長します。</p></div>
+    <div class="layout">
+      <aside class="panel palette" id="palettePanel"><button id="closePalette" class="mobile-close">閉じる</button><div class="eyebrow">01 / TILE PALETTE</div><h2>タイルを選ぶ</h2><p class="muted">13種類から選択します。</p><div id="palette" class="palette-grid"></div>
+        <div class="orientation"><div id="selectedDiagram" class="selected-diagram"></div><div><strong id="selectedId"></strong><div id="selectedBits" class="mono"></div></div></div>
+        <div class="actions"><button id="rotate">↻ 回転</button><button id="mirror">⇋ 鏡映</button></div>
+        <div id="variants" class="variants" aria-label="同じ組の向き"></div>
+      </aside>
+      <section class="panel editor"><div class="editor-head"><div><div class="eyebrow">02 / CREASE PATTERN</div><h2>展開図</h2></div><label class="size">配置数 k <input id="size" type="number" min="1" max="40" value="3"></label></div>
+        <div class="mobile-picker"><button id="openPalette" aria-expanded="false" aria-controls="palettePanel">タイルを選ぶ <span id="mobileId"></span> ▴</button><button id="mobileRotate" aria-label="回転">↻</button><button id="mobileMirror" aria-label="鏡映">⇋</button></div>
+        <div class="toolbar"><div class="actions"><button id="place" aria-pressed="true">配置</button><button id="erase" aria-pressed="false">消す</button><button id="clearAll">全消し</button><button id="randomize">ランダム配置</button></div><div class="actions"><button id="undo">↶ 戻す</button><button id="redo">↷ やり直す</button></div></div>
+        <div id="randomStatus" class="shape-info" role="status"></div>
+        <div class="board-scroll" id="boardScroll"><div class="paper" id="paper"><div class="board" id="board" role="grid" aria-label="展開図のマス"></div><svg id="extensions" class="extensions" aria-hidden="true"></svg></div></div>
+        <p class="paper-size" id="paperSize"></p>
+        <div class="board-info"><span id="position">マスを選択してください</span><div class="zoom"><button id="zoomOut" aria-label="縮小">−</button><span id="zoomLabel">100%</span><button id="zoomIn" aria-label="拡大">＋</button></div></div>
+        <div id="validation" class="validation" role="status"></div><p class="keys">矢印キーでマス移動と配置 · Enter で配置 · R で回転 · F で鏡映 · Delete で削除</p>
+      </section>
+      <section class="panel preview"><div class="eyebrow">03 / FOLDED SHAPE</div><h2>折りたたみ形状</h2>
+        <div class="shape-view" id="shapeView"><svg id="silhouette" role="img" aria-label="折りたたみ後のシルエット" hidden></svg><p id="shapeMessage">全マスを配置すると表示します。</p></div>
+        <p class="shape-info" id="shapeInfo" role="status"></p><button id="shapeExample">縦折りの例で置き換える</button>
+      </section>
+    </div>
+  </main>
+  <script src="tiles.js"></script><script src="editor-model.js"></script><script src="paper.js"></script><script src="folding.js"></script><script src="random-pattern.js"></script><script src="editor.js"></script>
+  <script src="shape-view.js"></script>
+</body>
+</html>
